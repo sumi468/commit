@@ -1,0 +1,142 @@
+/**
+ * variables.css
+ * ------------------------------------------------------------
+ * デザイントークンの集約ファイル。
+ * 色・フォント・余白・角丸・影・アニメーション速度など、
+ * アプリ全体で使い回す値をすべてここに定義する。
+ *
+ * デザイン方針:
+ * ・ベースは白基調 + すりガラス(glassmorphism)
+ * ・アクセントは "Commit Blue"(#4C6FFF)という
+ *   このアプリ専用の色を採用し、ありがちな水色/オレンジの
+ *   グラデーションに寄せない
+ * ・ストリークの"炎"だけは温度感のあるオレンジを使い、
+ *   感情が動く場所を1色に絞ることでメリハリを作る
+ * ・数字(タイマー/ストリーク)には Space Grotesk を使い、
+ *   本文は端末純正のSF Pro相当(system-ui)に寄せることで
+ *   「近未来感のある数字 × Appleらしい本文」を両立させる
+ * ------------------------------------------------------------
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- カラー: ライトモード ---------------------------------- */
+  --color-canvas: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-glass: rgba(255, 255, 255, 0.62);
+  --color-surface-glass-strong: rgba(255, 255, 255, 0.82);
+  --color-border: rgba(60, 60, 67, 0.12);
+
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: rgba(60, 60, 67, 0.62);
+  --color-text-tertiary: rgba(60, 60, 67, 0.38);
+
+  --color-accent: #4c6fff;
+  --color-accent-strong: #3451e0;
+  --color-accent-soft: rgba(76, 111, 255, 0.12);
+
+  --color-flame: #ff9f0a;
+  --color-flame-soft: rgba(255, 159, 10, 0.14);
+
+  --color-success: #30d158;
+  --color-success-soft: rgba(48, 209, 88, 0.14);
+  --color-danger: #ff453a;
+  --color-danger-soft: rgba(255, 69, 58, 0.12);
+  --color-future: #c7c7cc;
+  --color-future-soft: rgba(199, 199, 204, 0.2);
+
+  /* ---- タイポグラフィ ------------------------------------------ */
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
+    "Inter", "Noto Sans JP", sans-serif;
+  --font-display: "Space Grotesk", "SF Pro Display", var(--font-body);
+
+  --fs-caption: 0.75rem;
+  --fs-footnote: 0.8125rem;
+  --fs-body: 0.9375rem;
+  --fs-headline: 1.0625rem;
+  --fs-title-3: 1.25rem;
+  --fs-title-2: 1.5rem;
+  --fs-title-1: 2rem;
+  --fs-hero: 2.75rem;
+
+  /* ---- 余白 ------------------------------------------------------ */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* ---- 角丸 ------------------------------------------------------ */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- 影 -------------------------------------------------------- */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+  --shadow-glow-accent: 0 8px 24px rgba(76, 111, 255, 0.28);
+  --shadow-glow-flame: 0 8px 24px rgba(255, 159, 10, 0.32);
+
+  /* ---- ぼかし(glassmorphism) -------------------------------------- */
+  --blur-glass: 24px;
+
+  /* ---- モーション ------------------------------------------------- */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-normal: 280ms;
+  --dur-slow: 480ms;
+
+  /* ---- レイアウト ------------------------------------------------- */
+  --app-max-width: 480px;
+  --tabbar-height: 64px;
+  --header-height: 56px;
+}
+
+/* ---- カラー: ダークモード -------------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: #000000;
+  --color-surface: #1c1c1e;
+  --color-surface-glass: rgba(28, 28, 30, 0.66);
+  --color-surface-glass-strong: rgba(28, 28, 30, 0.86);
+  --color-border: rgba(235, 235, 245, 0.14);
+
+  --color-text-primary: #f5f5f7;
+  --color-text-secondary: rgba(235, 235, 245, 0.6);
+  --color-text-tertiary: rgba(235, 235, 245, 0.38);
+
+  --color-accent: #6d8bff;
+  --color-accent-strong: #91a8ff;
+  --color-accent-soft: rgba(109, 139, 255, 0.18);
+
+  --color-flame: #ffb340;
+  --color-flame-soft: rgba(255, 179, 64, 0.18);
+
+  --color-success: #32d74b;
+  --color-success-soft: rgba(50, 215, 75, 0.18);
+  --color-danger: #ff6961;
+  --color-danger-soft: rgba(255, 105, 97, 0.16);
+  --color-future: #48484a;
+  --color-future-soft: rgba(72, 72, 74, 0.4);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.48);
+}
+
+/* ユーザーが「visualを減らす」設定をしている場合はモーションを抑える */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-normal: 0ms;
+    --dur-slow: 0ms;
+  }
+}

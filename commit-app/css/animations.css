@@ -1,0 +1,173 @@
+/**
+ * animations.css
+ * ------------------------------------------------------------
+ * 「目標達成!」演出、炎エフェクト、写真拡大表示など、
+ * 感情が動く瞬間に絞ってアニメーションを定義する。
+ * signature要素は「ストリークリング + 炎のカウントアップ」。
+ * ------------------------------------------------------------
+ */
+
+/* ---- ストリークの炎アイコン(常時ゆらぎ) ------------------------------ */
+
+.flame-icon {
+  display: inline-block;
+  animation: flameFlicker 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-1deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(1.5deg);
+  }
+}
+
+/* ---- 数字カウントアップ用のラッパー(JS側でtextContentを更新) ---------- */
+
+.count-up {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---- 達成リング(Apple Watch風プログレスリング) ------------------------ */
+
+.progress-ring circle {
+  transition: stroke-dashoffset var(--dur-slow) var(--ease-standard);
+}
+
+/* ---- 目標達成!演出 ------------------------------------------------- */
+
+.achieve-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  animation: fadeIn var(--dur-fast) var(--ease-standard);
+}
+
+.achieve-overlay[hidden] {
+  display: none;
+}
+
+.achieve-overlay__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-glass-strong);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  animation: achievePop var(--dur-slow) var(--ease-spring);
+  text-align: center;
+}
+
+.achieve-overlay__badge .flame-icon {
+  font-size: 3.5rem;
+}
+
+.achieve-overlay__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-title-1);
+  font-weight: 700;
+}
+
+@keyframes achievePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---- 紙吹雪(CSSのみの簡易パーティクル) --------------------------------- */
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  top: -20px;
+  border-radius: 2px;
+  animation: confettiFall 1.6s ease-in forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(120vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* ---- 写真拡大表示 ---------------------------------------------------- */
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(0, 0, 0, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn var(--dur-fast) var(--ease-standard);
+}
+
+.photo-viewer[hidden] {
+  display: none;
+}
+
+.photo-viewer img {
+  max-width: 92vw;
+  max-height: 80vh;
+  border-radius: var(--radius-lg);
+  animation: photoZoomIn var(--dur-normal) var(--ease-spring);
+}
+
+@keyframes photoZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---- ボタン押下時の波紋 ------------------------------------------------ */
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple__wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: rippleAnim 600ms var(--ease-standard);
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}

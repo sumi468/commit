@@ -1,0 +1,116 @@
+/**
+ * calendar.css
+ * カレンダー画面: 月表示グリッド、達成/未達成/未来の色分け、詳細モーダル。
+ */
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.calendar-nav__month {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-title-3);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: var(--space-xs);
+}
+
+.calendar-weekdays span {
+  text-align: center;
+  font-size: var(--fs-caption);
+  color: var(--color-text-tertiary);
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-cell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-footnote);
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.calendar-cell:active {
+  transform: scale(0.92);
+}
+
+.calendar-cell--empty {
+  cursor: default;
+  visibility: hidden;
+}
+
+.calendar-cell--achieved {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.calendar-cell--missed {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.calendar-cell--future {
+  background: var(--color-future-soft);
+  color: var(--color-text-tertiary);
+  cursor: default;
+}
+
+.calendar-cell--today {
+  box-shadow: 0 0 0 2px var(--color-accent) inset;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  font-size: var(--fs-caption);
+  color: var(--color-text-secondary);
+}
+
+.calendar-legend__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.calendar-detail__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  cursor: pointer;
+}
+
+.calendar-detail__row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-footnote);
+}
+
+.calendar-detail__row span:first-child {
+  color: var(--color-text-secondary);
+}

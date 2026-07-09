@@ -1,0 +1,120 @@
+/**
+ * home.css
+ * ホーム画面: ストリークサマリー、今日の達成状況カード、通知風カード。
+ */
+
+.streak-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.streak-summary__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.streak-summary__value {
+  font-size: var(--fs-title-1);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.streak-summary__label {
+  font-size: var(--fs-caption);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.notice-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.notice-card__icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.notice-card__text {
+  font-size: var(--fs-footnote);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.notice-card--pending {
+  border-left: 3px solid var(--color-text-tertiary);
+}
+.notice-card--progress {
+  border-left: 3px solid var(--color-accent);
+}
+.notice-card--done {
+  border-left: 3px solid var(--color-success);
+}
+
+.today-card {
+  margin-bottom: var(--space-md);
+}
+
+.today-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.today-card__meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.today-card__name {
+  font-weight: 700;
+}
+
+.today-card__challenge {
+  font-size: var(--fs-caption);
+  color: var(--color-text-secondary);
+}
+
+.today-card__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  margin-bottom: var(--space-sm);
+  cursor: pointer;
+}
+
+.today-card__times {
+  display: flex;
+  gap: var(--space-md);
+  font-size: var(--fs-caption);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.today-card__comment {
+  font-size: var(--fs-footnote);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.today-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  background: var(--color-future-soft);
+  color: var(--color-text-tertiary);
+  font-size: var(--fs-footnote);
+  margin-bottom: var(--space-sm);
+}

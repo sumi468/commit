@@ -1,0 +1,88 @@
+rules_version = '2';
+
+/**
+ * firestore.rules
+ * ------------------------------------------------------------
+ * 設計方針:
+ * ・本人のみが自分のデータ(users, challenges, streaks)を書き込める
+ * ・records は「同じ circle(サークル)」に所属するメンバーだけが
+ *   閲覧でき、作成/更新/削除は本人のみ
+ * ・circles 自体の作成/変更はクライアントから直接行わせず、
+ *   管理側(Firebaseコンソール/将来の招待フロー)で行う想定
+ * ------------------------------------------------------------
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- ヘルパー関数 -------------------------------------------------
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // 指定したcircleIdのメンバーかどうかを判定する。
+    // circles/{circleId} ドキュメントを読みにいくため、
+    // circles 自体には read ルールで守りをかけている。
+    function isCircleMember(circleId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/circles/$(circleId)) &&
+        request.auth.uid in
+          get(/databases/$(database)/documents/circles/$(circleId)).data.memberUids;
+    }
+
+    // ---- users ---------------------------------------------------------
+    match /users/{uid} {
+      // 名前・アイコンはサークルの相手にも見える必要があるため
+      // サインインしていれば読み取り可能とする。
+      allow read: if isSignedIn();
+      allow create: if isSelf(uid);
+      allow update: if isSelf(uid);
+      allow delete: if false; // アカウント削除はクライアントから禁止
+
+      // ---- users/{uid}/challenges (自分の約束) --------------------------
+      match /challenges/{challengeId} {
+        allow read: if isSignedIn();
+        allow create: if isSelf(uid);
+        allow update: if isSelf(uid);
+        allow delete: if isSelf(uid);
+      }
+    }
+
+    // ---- circles ---------------------------------------------------------
+    match /circles/{circleId} {
+      allow read: if isCircleMember(circleId);
+      // 作成/更新/削除はクライアントから行わせない
+      // (初期セットアップはFirebaseコンソール、または将来の
+      //  管理者用招待フロー/Cloud Functionsで行う)
+      allow write: if false;
+    }
+
+    // ---- records (達成記録) -----------------------------------------------
+    match /records/{recordId} {
+      allow read: if isSignedIn() && isCircleMember(resource.data.circleId);
+
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && isCircleMember(request.resource.data.circleId);
+
+      allow update: if isSignedIn()
+        && resource.data.uid == request.auth.uid;
+
+      allow delete: if isSignedIn()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    // ---- streaks (連続達成情報) ---------------------------------------------
+    match /streaks/{uid} {
+      // サークルの相手のストリークもホーム画面に表示するため読み取りは許可
+      allow read: if isSignedIn();
+      allow create: if isSelf(uid);
+      allow update: if isSelf(uid);
+      allow delete: if false;
+    }
+  }
+}

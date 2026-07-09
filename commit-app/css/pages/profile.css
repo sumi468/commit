@@ -1,0 +1,63 @@
+/**
+ * profile.css
+ * プロフィール画面: アイコン、名前、統計サマリー。
+ */
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.profile-header__avatar-wrap {
+  position: relative;
+  margin-bottom: var(--space-sm);
+}
+
+.profile-header__edit {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+}
+
+.profile-header__name {
+  font-size: var(--fs-title-2);
+  font-weight: 700;
+}
+
+.profile-header__email {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-caption);
+}
+
+.profile-stat-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-stat-row:last-child {
+  border-bottom: none;
+}
+
+.profile-stat-row__label {
+  color: var(--color-text-secondary);
+  font-size: var(--fs-footnote);
+}
+
+.profile-stat-row__value {
+  font-weight: 700;
+}
